@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PORTFOLIO! | 成果物ギャラリー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <a href="#">PORTFOLIO<span>!</span></a>
+      </div>
+      <nav class="global-nav">
+        <ul id="filter-nav">
+          <li><button class="filter-btn active" data-filter="all">All</button></li>
+          <li><button class="filter-btn" data-filter="Webサイト">Webサイト</button></li>
+          <li><button class="filter-btn" data-filter="拡張機能">拡張機能</button></li>
+          <li><button class="filter-btn" data-filter="GAS">GAS</button></li>
+          <li><button class="filter-btn" data-filter="音声ツール">音声・動画</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-title">
+      <h2>Recent Works</h2>
+      <p>これまでに作成したWebアプリケーションやデザインの成果物一覧です。</p>
+    </div>
+    
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- ギャラリーアイテムはJavaScriptで動的に生成されます -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
