@@ -320,11 +320,11 @@ document.addEventListener('DOMContentLoaded', () => {
       // Update active classes for Tailwind design
       filterBtns.forEach(b => {
         b.classList.remove('bg-primary', 'text-white');
-        b.classList.add('bg-surface-container-highest', 'text-on-surface');
+        b.classList.add('bg-surface', 'text-primary', 'border', 'border-outline');
       });
       
-      btn.classList.remove('bg-surface-container-highest', 'text-on-surface');
-      btn.classList.add('bg-primary', 'text-white');
+      btn.classList.remove('bg-surface', 'text-primary', 'border-outline');
+      btn.classList.add('bg-primary', 'text-white', 'border-primary');
       
       const filterValue = btn.getAttribute('data-filter');
       renderCards(filterValue);
