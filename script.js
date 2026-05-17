@@ -246,6 +246,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
+  // Helper function to assign color based on category
+  function getTagClasses(category) {
+    if (category.includes('Webサイト')) return 'bg-tertiary-container text-on-tertiary';
+    if (category.includes('GAS')) return 'bg-primary-container text-on-primary-container';
+    if (category.includes('拡張機能')) return 'bg-secondary-container text-on-secondary-container';
+    return 'bg-on-surface text-surface';
+  }
+
   // Render cards
   function renderCards(filter = 'all') {
     galleryGrid.innerHTML = '';
@@ -260,7 +268,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     filteredProjects.forEach(project => {
-      // If link is #, don't use <a> tag effectively, or style it as inactive
       const isLink = project.link && project.link !== '#' && project.link.startsWith('http');
       
       const card = document.createElement(isLink ? 'a' : 'div');
@@ -269,9 +276,9 @@ document.addEventListener('DOMContentLoaded', () => {
         card.target = '_blank';
         card.rel = 'noopener noreferrer';
       }
-      card.className = 'card';
+      card.className = 'flex flex-col bg-surface-container-low rounded-xl border border-secondary-fixed overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer';
       
-      // Use iframe for live sites to show the actual screen, otherwise use fallback image
+      // Iframe implementation for live preview
       let mediaHtml = '';
       if (isLink) {
         mediaHtml = `
@@ -280,19 +287,23 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `;
       } else {
-        mediaHtml = `<img src="${project.image}" alt="${project.title}" loading="lazy">`;
+        mediaHtml = `<img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">`;
       }
       
+      const tagClasses = getTagClasses(project.category);
+      
       card.innerHTML = `
-        <div class="card-image-wrap">
+        <div class="aspect-video relative overflow-hidden bg-surface-variant">
           ${mediaHtml}
         </div>
-        <div class="card-content">
-          <h3 class="card-title">${project.title}</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">${project.description}</p>
-          <div class="card-tags">
-            <span class="tag">${project.category}</span>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex justify-between items-start mb-3 gap-2">
+            <h3 class="font-headline-md text-headline-md text-primary leading-tight">${project.title}</h3>
+            <span class="${tagClasses} px-3 py-1 rounded-full text-[12px] font-bold whitespace-nowrap">${project.category}</span>
           </div>
+          <p class="text-on-surface-variant font-body-md text-body-md leading-relaxed mt-auto">
+            ${project.description}
+          </p>
         </div>
       `;
       
@@ -306,11 +317,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Filter functionality
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      // Update active class
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      // Update active classes for Tailwind design
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-primary', 'text-white');
+        b.classList.add('bg-surface-container-highest', 'text-on-surface');
+      });
       
-      // Filter and render
+      btn.classList.remove('bg-surface-container-highest', 'text-on-surface');
+      btn.classList.add('bg-primary', 'text-white');
+      
       const filterValue = btn.getAttribute('data-filter');
       renderCards(filterValue);
     });
