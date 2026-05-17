@@ -157,6 +157,7 @@ a {
   aspect-ratio: 16 / 11;
   overflow: hidden;
   border-bottom: 1px solid var(--border-color);
+  background-color: #e2e8f0;
 }
 
 .card-image-wrap img {
@@ -168,6 +169,32 @@ a {
 
 .card:hover .card-image-wrap img {
   transform: scale(1.05);
+}
+
+/* Iframe Thumbnail Styles */
+.iframe-thumbnail-wrapper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card:hover .iframe-thumbnail-wrapper {
+  transform: scale(1.05);
+}
+
+.iframe-thumbnail-wrapper iframe {
+  /* Render at a larger size and scale down to act as a thumbnail */
+  width: 400%;
+  height: 400%;
+  transform: scale(0.25);
+  transform-origin: 0 0;
+  border: none;
+  pointer-events: none; /* Prevent interacting with iframe content */
+  background-color: #ffffff;
 }
 
 .card-content {

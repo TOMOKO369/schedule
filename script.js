@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filteredProjects.forEach(project => {
       // If link is #, don't use <a> tag effectively, or style it as inactive
-      const isLink = project.link && project.link !== '#';
+      const isLink = project.link && project.link !== '#' && project.link.startsWith('http');
       
       const card = document.createElement(isLink ? 'a' : 'div');
       if (isLink) {
@@ -271,9 +271,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       card.className = 'card';
       
+      // Use iframe for live sites to show the actual screen, otherwise use fallback image
+      let mediaHtml = '';
+      if (isLink) {
+        mediaHtml = `
+          <div class="iframe-thumbnail-wrapper">
+            <iframe src="${project.link}" scrolling="no" tabindex="-1" loading="lazy" title="${project.title}"></iframe>
+          </div>
+        `;
+      } else {
+        mediaHtml = `<img src="${project.image}" alt="${project.title}" loading="lazy">`;
+      }
+      
       card.innerHTML = `
         <div class="card-image-wrap">
-          <img src="${project.image}" alt="${project.title}" loading="lazy">
+          ${mediaHtml}
         </div>
         <div class="card-content">
           <h3 class="card-title">${project.title}</h3>
